@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero to Mastery: Kurikulum Bahasa Inggris 15 Bab (CEFR A1-C2)</title>
+<style>
+*{box-sizing:border-box;overflow-wrap:break-word;word-break:break-word}
+body{margin:0;font-family:system-ui,Arial,sans-serif;line-height:1.65;background:#0f172a;color:#0f172a;min-height:100vh}
+a{color:#2563eb}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0;padding:12px 16px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1100px;margin:auto}
+.logo{font-weight:900;font-size:clamp(18px,3vw,26px)} .logo span{color:#2563eb}
+.badge{background:#dbeafe;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.wrap{max-width:1100px;margin:16px auto;padding:0 14px 20px}
+.progress{background:#e2e8f0;height:12px;border-radius:99px;overflow:hidden}
+#bar{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:.4s}
+.card{background:#fff;border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 30px rgba(0,0,0,.15);min-height:520px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 90% 0%,#dbeafe,transparent),radial-gradient(300px 200px at 0% 100%,#fef9c3,transparent);pointer-events:none;z-index:0}
+.card>*{position:relative;z-index:1}
+h1{font-size:clamp(22px,4vw,36px);line-height:1.25;margin:6px 0}
+h2{font-size:clamp(18px,3vw,24px);margin:10px 0} h3{margin:14px 0 6px}
+p,li{font-size:clamp(14px,2vw,16.5px);min-width:0}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.levels button,.pg button,.chip{border:1px solid #cbd5e1;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:700}
+.levels button.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.bab{border:1px solid #e2e8f0;border-radius:16px;padding:14px;cursor:pointer;background:#f8fafc}
+.bab b{font-size:16px} .bab.done{border-color:#22c55e;background:#f0fdf4}
+.ex{background:#f1f5f9;border-left:4px solid #2563eb;padding:10px 12px;border-radius:8px;margin:8px 0}
+.warn{background:#fffbeb;border:1px solid #fde68a;padding:10px 12px;border-radius:10px}
+.quiz{background:#eff6ff;border-radius:14px;padding:14px;margin-top:14px}
+.q-opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;cursor:pointer}
+.q-opt.correct{background:#dcfce7} .q-opt.wrong{background:#fee2e2}
+.pg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:16px}
+.pg button:disabled{opacity:.4}
+.svg{font-size:52px;text-align:right}
+.btn-primary{background:#2563eb;color:#fff;border:none;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+.btn-ghost{background:#fff;border:1px solid #cbd5e1;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.listen{background:#0ea5e9;color:#fff;border:none;padding:6px 10px;border-radius:999px;cursor:pointer;margin-left:6px}
+footer{color:#cbd5e1;text-align:center;padding:10px;font-size:13px}
+@media(max-width:600px){.card{min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">Zero to <span>Mastery</span> 🇬🇧</div><div class="badge">CEFR A1 - C2 • 15 Bab • 200+ Sub-Bab</div></div></header>
+<div class="wrap">
+<div style="background:#fff;padding:14px;border-radius:14px"><b>Progress Kamu:</b> <span id="pct">0%</span> • <span id="doneTxt">0 / 15 Bab Selesai</span> <button class="btn-ghost" onclick="resetProgress()">Reset Progress</button><div class="progress" style="margin-top:8px"><div id="bar"></div></div></div>
+
+<div id="app" class="card"></div>
+<div class="pg"><button id="prevBtn" onclick="prevPage()">← Halaman Sebelumnya</button><span id="pageInfo">Halaman 1 dari 1</span><button id="nextBtn" onclick="nextPage()">Halaman Berikutnya →</button></div>
+</div>
+<footer>Belajar Bahasa Inggris dari Nol sampai Mahir • Simpan otomatis di HP kamu • Bisa diupload ke GitHub Pages</footer>
+
+<script>
+// DATA LENGKAP - SEMUA BAB
+const DATA=[
+{id:1,level:"A1 Beginner",title:"English Fundamentals",goal:"Membangun fondasi bunyi, simbol, angka, waktu, dan ungkapan dasar sehari-hari dengan tepat.",icon:"📚",subs:[
+{t:"1.1 Introduction to English",d:"Bahasa Inggris berbeda dengan Bahasa Indonesia: ejaan tidak selalu sama dengan bunyi, dan pola kalimatnya S+V+O. Latih telinga dari awal dengan kalimat sederhana.",trap:"Jebakan: Mengira ejaan = bunyi. Contoh: 'knife' dibaca /naɪf/, huruf K tidak dibunyikan.",ex:["Hello, my name is Andi. | Halo, nama saya Andi.","I am learning English every day. | Saya belajar Bahasa Inggris setiap hari."]},
+{t:"1.2 English Alphabet (A-Z)",d:"26 huruf. Pelafalan penting: A /eɪ/, E /iː/, I /aɪ/, O /oʊ/, U /juː/, H /eɪtʃ/, J /dʒeɪ/, G /dʒiː/, R /ɑːr/, W /ˈdʌb.əl.juː/, Y /waɪ/. Berguna untuk mengeja nama/email.",trap:"Jebakan: Tertukar G/J dan E/I. Latih dengan mengeja nama.",ex:["My name is A-N-D-I. | Nama saya A-N-D-I.","Can you spell your email? | Bisakah kamu mengeja emailmu?"]},
+{t:"1.3 Vowels and Consonants",d:"5 vokal: A,E,I,O,U dan 21 konsonan. Y bisa jadi vokal. Bunyi vokal pendek vs panjang menentukan arti. Artikel 'a' vs 'an' dilihat dari BUNYI awal, bukan huruf.",trap:"Jebakan: 'an hour' (bunyi h diam), 'a university' (bunyi /juː/).",ex:["I see an apple. | Saya melihat sebuah apel.","She is a university student. | Dia adalah mahasiswa."]},
+{t:"1.4 Numbers - Cardinal & Ordinal",d:"Cardinal untuk jumlah: 1 one, 2 two, 10 ten, 20 twenty, 100 one hundred, 1.000 one thousand. Ordinal untuk urutan: 1st first, 2nd second, 3rd third, 4th fourth, 5th fifth, 9th ninth, 12th twelfth, 20th twentieth, 21st twenty-first.",trap:"Jebakan: Memakai cardinal untuk urutan. Salah: 'floor two', Benar: 'second floor'.",ex:["I have two brothers. | Saya punya dua saudara laki-laki.","My birthday is on the fifth of May. | Ulang tahunku tanggal lima Mei."]},
+{t:"1.5 Colors",d:"Warna dasar: red, blue, yellow, green, black, white, orange, purple, pink, brown, grey/gray. Tambah light/dark untuk nuansa. Adjective warna diletakkan SEBELUM noun.",trap:"Jebakan: 'car red' salah, yang benar 'red car'.",ex:["I like the blue shirt. | Saya suka kemeja biru itu.","She has a light pink dress. | Dia punya gaun pink muda."]},
+{t:"1.6 Days, Months, and Dates",d:"Hari: Monday-Sunday, Bulan: January-December, selalu huruf kapital. Tanggal pakai ordinal. Preposisi: on untuk hari/tanggal, in untuk bulan/tahun.",trap:"Jebakan: 'in Monday' salah. Pakai 'on Monday', 'in May', 'in 2026'.",ex:["We meet on Monday. | Kita bertemu hari Senin.","My school starts in July. | Sekolahku mulai bulan Juli."]},
+{t:"1.7 Telling Time",d:"Jam tepat: o'clock. Lewat: past, quarter past, half past. Kurang: to, quarter to. Cara baca langsung: six thirty. AM (pagi-malam), PM (siang-malam).",trap:"Jebakan: 'thirty to seven' tidak dipakai. Pakai 'half past six'.",ex:["It is half past six. | Sekarang jam setengah tujuh.","The class starts at eight o'clock. | Kelas dimulai jam delapan tepat."]},
+{t:"1.8 Greetings and Farewells",d:"Hello/Hi (umum), Good morning/afternoon/evening (sesuai waktu), How are you? Goodbye, See you soon, Good night (hanya saat mau tidur/berpisah malam).",trap:"Jebakan: 'Good night' bukan sapaan saat bertemu malam hari. Pakai 'Good evening'.",ex:["Good evening, how are you? | Selamat malam, apa kabar?","See you tomorrow! | Sampai jumpa besok!"]},
+{t:"1.9 Self-Introduction",d:"Urutan natural: Salam - Nama - Asal/Domisili - Pekerjaan/Studi - Minat/Tujuan. Jangan terlalu kaku atau berulang.",trap:"Jebakan: Perkenalan berputar-putar. Langsung to the point.",ex:["Hi, I'm Rina. I'm from Bekasi. I'm a student. I love English. | Hai, saya Rina. Saya dari Bekasi. Saya pelajar. Saya suka Bahasa Inggris."]},
+{t:"1.10 Basic Classroom Expressions",d:"Ungkapan: Can you repeat, please? Can you speak more slowly? What does ... mean? I don't understand. May I ask a question?",trap:"Jebakan: Diam saat bingung. Bertanya itu bagian dari belajar.",ex:["Sorry, I don't understand. Can you explain again? | Maaf, saya tidak paham. Bisakah jelaskan lagi?"]}
+],quiz:{q:"Pilih yang benar: ___ hour ago.",opts:["a","an","the","-"],ans:1,exp:"'hour' bunyinya vokal, jadi pakai 'an'."}},
+{id:2,level:"A1 Beginner",title:"Basic Vocabulary",goal:"Menguasai kosakata harian paling sering dipakai.",icon:"💬",subs:[
+{t:"2.1 Family Members",d:"Inti: parents, father/dad, mother/mom, son, daughter, sibling, brother, sister. Kerabat: grandparents, grandfather/grandpa, grandmother/grandma, grandson/granddaughter, uncle, aunt, cousin, nephew, niece, husband, wife.",trap:"Cousin untuk sepupu laki-laki dan perempuan.",ex:["My grandmother lives with us. | Nenek saya tinggal bersama kami."]},
+{t:"2.2 People and Relationships",d:"friend, best friend, neighbor, classmate, roommate, colleague/coworker, boss/manager, guest, stranger.",trap:"Colleague = rekan kerja, bukan teman biasa.",ex:["She is my best friend. | Dia sahabat saya."]},
+{t:"2.3 Body Parts",d:"head, hair, face, forehead, eye, eyebrow, ear, nose, cheek, mouth, lip, tooth/teeth, tongue, neck, shoulder, arm, elbow, hand, finger, chest, stomach, back, leg, knee, ankle, foot/feet, toe.",trap:"Tooth singular, teeth plural.",ex:["I have a headache. | Saya sakit kepala."]},
+{t:"2.4 Animals",d:"cat, dog, bird, fish, rabbit, hamster, cow, goat, sheep, horse, chicken, duck, lion, tiger, elephant, giraffe, monkey, bear, snake, crocodile, whale, shark.",trap:"Sheep singular dan plural sama.",ex:["I have a cat named Mochi. | Saya punya kucing bernama Mochi."]},
+{t:"2.5 Food and Drinks",d:"rice, fried rice, bread, noodle, egg, meat, beef, chicken, fish, soup, cheese, butter, salt, sugar, water, mineral water, milk, tea, coffee, juice.",trap:"Bread uncountable, pakai 'a slice of bread'.",ex:["I eat fried rice for breakfast. | Saya makan nasi goreng untuk sarapan."]},
+{t:"2.6 Fruits and Vegetables",d:"Buah: apple, banana, orange, mango, pineapple, watermelon, strawberry, grape, papaya, avocado, lemon, coconut. Sayur: carrot, potato, tomato, onion, garlic, cabbage, spinach, broccoli, cucumber, chili.",trap:"Potato plural: potatoes.",ex:["I like mango juice. | Saya suka jus mangga."]},
+{t:"2.7 Clothes and Accessories",d:"shirt, T-shirt, blouse, sweater, hoodie, jacket, coat, trousers/pants, jeans, shorts, skirt, dress, uniform, shoes, sneakers, sandals, socks, hat, cap, belt, glasses, sunglasses, watch, bag.",trap:"Pants di US = celana panjang, di UK = celana dalam.",ex:["She wears a white shirt. | Dia memakai kemeja putih."]},
+{t:"2.8 House and Furniture",d:"living room, dining room, bedroom, kitchen, bathroom, garage, balcony, roof, floor, wall, door, window, sofa/couch, table, chair, bed, pillow, blanket, wardrobe, bookshelf, lamp, mirror.",trap:"Couch = sofa (informal).",ex:["We watch TV in the living room. | Kami menonton TV di ruang tamu."]},
+{t:"2.9 School and Classroom",d:"school, university, classroom, principal, teacher/lecturer, student, whiteboard, marker, desk, chair, book, textbook, notebook, dictionary, pen, pencil, eraser, ruler, backpack, homework, exam.",trap:"Homework uncountable.",ex:["I do my homework every night. | Saya mengerjakan PR setiap malam."]},
+{t:"2.10 Jobs and Professions",d:"teacher, doctor, nurse, dentist, engineer, architect, programmer, designer, chef, waiter, farmer, fisherman, police officer, firefighter, soldier, driver, pilot, accountant, lawyer, writer, entrepreneur.",trap:"Chef = koki profesional, cook = umum.",ex:["My father is a teacher. | Ayah saya seorang guru."]},
+{t:"2.11 Places and Buildings",d:"hospital, clinic, pharmacy, school, library, museum, bank, post office, police station, supermarket, market, mall, restaurant, cafe, bakery, hotel, airport, train station, bus stop, harbor, park.",trap:"Pharmacy = apotek, bukan 'drugstore' di UK.",ex:["Let's go to the library. | Ayo pergi ke perpustakaan."]},
+{t:"2.12 Daily Activities",d:"wake up, get out of bed, take a shower, brush teeth, get dressed, have breakfast, go to work/school, check emails, have lunch, take a nap, study, exercise, cook dinner, have dinner, relax, go to sleep.",trap:"Have breakfast, bukan 'eat breakfast' salah? Keduanya benar, have lebih umum.",ex:["I wake up at 5 AM. | Saya bangun jam 5 pagi."]},
+{t:"2.13 Hobbies and Interests",d:"reading, writing, drawing, painting, photography, listening to music, singing, playing guitar, gaming, watching movies, cooking, gardening, cycling, swimming, running, hiking, traveling, fishing.",trap:"Like + V-ing: I like swimming.",ex:["I like reading books. | Saya suka membaca buku."]},
+{t:"2.14 Adjectives for Beginners",d:"big/small, tall/short, long/short, hot/cold, warm/cool, fast/slow, easy/difficult, happy/sad, tired/fresh, clean/dirty, expensive/cheap, new/old, young/old, rich/poor, strong/weak.",trap:"Tall untuk orang/gedung, long untuk benda memanjang.",ex:["This book is easy. | Buku ini mudah."]}
+],quiz:{q:"Lawan kata 'expensive' adalah...",opts:["cheap","rich","strong","dirty"],ans:0,exp:"Expensive vs cheap."}},
+{id:3,level:"A1 Beginner",title:"Basic English Grammar",goal:"Memahami kelas kata dan pola dasar agar kalimat logis.",icon:"🧩",subs:[
+{t:"3.1 Parts of Speech",d:"8 kelas kata: Noun (benda), Pronoun (pengganti), Verb (kerja), Adjective (sifat), Adverb (keterangan), Preposition (depan), Conjunction (penghubung), Interjection (seruan).",trap:"Satu kata bisa beda kelas kata tergantung fungsi.",ex:["She runs fast. | Dia berlari cepat. (fast = adverb)"]},
+{t:"3.2 Nouns",d:"Common vs Proper (city vs Jakarta), Concrete vs Abstract (book vs happiness). Proper noun huruf kapital.",trap:"Hari/bulan/bahasa selalu kapital.",ex:["I love Monday. | Saya suka hari Senin."]},
+{t:"3.3 Pronouns",d:"Subject: I, you, we, they, he, she, it. Object: me, you, us, them, him, her, it.",trap:"Jangan pakai subject pronoun di posisi objek: 'for I' salah, 'for me' benar.",ex:["Give it to me. | Berikan itu padaku."]},
+{t:"3.4 Verbs",d:"Action verbs: run, eat. Stative verbs: know, like, love, belong, seem. Stative jarang dipakai continuous.",trap:"'I am knowing' salah. Pakai 'I know'.",ex:["I know the answer. | Saya tahu jawabannya."]},
+{t:"3.5 Adjectives",d:"Sebelum noun: a red car. Setelah linking verb: The car is red. Adjective tidak tambah -s saat jamak.",trap:"'reds cars' salah.",ex:["They are happy students. | Mereka murid yang bahagia."]},
+{t:"3.6 Adverbs",d:"Menerangkan verb/adjective/adverb. Umumnya +ly. Irregular: good->well, fast tetap fast, hard tetap hard.",trap:"'sings good' salah, 'sings well' benar.",ex:["She speaks slowly. | Dia berbicara pelan."]},
+{t:"3.7 Articles A/An/The",d:"a/an untuk tunggal tak spesifik (lihat bunyi). the untuk spesifik/unik/sudah jelas.",trap:"'a hour' salah.",ex:["I saw a dog. The dog is cute. | Saya melihat seekor anjing. Anjing itu lucu."]},
+{t:"3.8 Singular and Plural",d:"-s, -es, konsonan+y -> -ies, vokal+y -> -ys, -f/-fe -> -ves. Irregular: man->men, woman->women, child->children, tooth->teeth, foot->feet, mouse->mice, person->people.",trap:"'childs' salah.",ex:["Two children are playing. | Dua anak sedang bermain."]},
+{t:"3.9 Subject and Object",d:"Subject = pelaku. Direct Object = penerima langsung. Indirect Object = penerima manfaat.",trap:"Urutan: S + V + Indirect + Direct.",ex:["I gave Rina a book. | Saya memberi Rina sebuah buku."]},
+{t:"3.10 To Be (Am, Is, Are)",d:"I->am, he/she/it->is, you/we/they->are. Untuk identitas, profesi, usia, sifat, lokasi.",trap:"'I am go' salah. 'I go' benar.",ex:["I am a student. | Saya seorang pelajar."]},
+{t:"3.11 Demonstratives",d:"This/These (dekat), That/Those (jauh). This/That singular, These/Those plural.",trap:"This untuk dekat, that untuk jauh.",ex:["This book is mine. | Buku ini milikku."]},
+{t:"3.12 Possessive Adjectives",d:"my, your, his, her, its, our, their + noun.",trap:"its (miliknya) vs it's (it is).",ex:["This is my bag. | Ini tas saya."]},
+{t:"3.13 There Is / There Are",d:"There is untuk singular/uncountable, there are untuk plural.",trap:"'There is many books' salah.",ex:["There are three books. | Ada tiga buku."]},
+{t:"3.14 Basic Prepositions",d:"Tempat: in, on, at, under, above, next to, behind, in front of, between. Waktu: at (jam), on (hari), in (bulan/tahun).",trap:"'on 5 PM' salah, pakai 'at 5 PM'.",ex:["The book is on the table. | Buku itu di atas meja."]},
+{t:"3.15 Basic Sentence Structure S+V+O",d:"Pola dasar: Subject + Verb + Object (+ Manner/Place/Time). Jangan terbalik seperti terjemahan harfiah.",trap:"'I yesterday go school' salah.",ex:["I study English every day. | Saya belajar Bahasa Inggris setiap hari."]}
+],quiz:{q:"Yang benar...",opts:["She go to school","She goes to school","She going school","She gone school"],ans:1,exp:"She + goes (tambah -s)."}}},
+{id:4,level:"A1-A2",title:"Basic Sentence Construction",goal:"Menyusun berbagai jenis kalimat dengan akurat.",icon:"🗺️",subs:[
+{t:"4.1 Positive Sentences",d:"S + V (+ O/Complement). Contoh: She reads a book.",trap:"Pastikan verb sesuai subjek.",ex:["He plays football. | Dia bermain sepak bola."]},
+{t:"4.2 Negative Sentences",d:"to be/modal + not. Simple Present: don't/doesn't + V1.",trap:"'doesn't likes' salah, pakai 'doesn't like'.",ex:["I don't like spicy food. | Saya tidak suka makanan pedas."]},
+{t:"4.3 Interrogative Sentences",d:"Balik auxiliary/to be ke depan subjek: Are you ready? Do you like tea?",trap:"Jangan lupa tanda tanya.",ex:["Do you speak English? | Apakah kamu bisa Bahasa Inggris?"]},
+{t:"4.4 WH-Questions",d:"What, Where, When, Who, Whose, Why, Which, How, How many/much/often/old.",trap:"Who untuk orang, what untuk benda.",ex:["Where do you live? | Di mana kamu tinggal?"]},
+{t:"4.5 Yes/No Questions",d:"Jawaban singkat sesuai auxiliary: Yes, I do. No, I'm not.",trap:"Jawaban harus cocok dengan pertanyaan.",ex:["Are you tired? Yes, I am. | Apakah kamu lelah? Ya, saya lelah."]},
+{t:"4.6 Imperative Sentences",d:"Perintah/instruksi/larangan: 'Don't + V1'. Subjek 'you' implisit.",trap:"Jangan pakai 'you' di imperative kecuali penekanan.",ex:["Please open your book. | Tolong buka bukumu."]},
+{t:"4.7 Subject-Verb Agreement",d:"He/she/it + V-s/es di Simple Present. Frasa perantara tidak mengubah subjek.",trap:"'The box of apples are' salah, subjeknya 'box' singular.",ex:["The box of apples is heavy. | Kotak apel itu berat."]},
+{t:"4.8 Possessive Nouns",d:"'s untuk singular/irregular plural, ' untuk plural -s. 'of' untuk benda mati.",trap:"'childrens' salah, pakai 'children's'.",ex:["This is Andi's bag. | Ini tas Andi."]},
+{t:"4.9 Countable and Uncountable",d:"Countable: book/books. Uncountable: water, milk, rice, sugar, bread, money, information, advice, news, furniture, luggage, homework - selalu singular.",trap:"'informations' salah.",ex:["I need some information. | Saya butuh beberapa informasi."]},
+{t:"4.10 Quantifiers",d:"some (positif/tawaran), any (negatif/tanya), many (countable plural), much (uncountable).",trap:"'much books' salah.",ex:["I have some money. | Saya punya sedikit uang."]},
+{t:"4.11 Conjunctions",d:"And (tambah), But (lawan), Or (pilihan), Because (sebab).",trap:"Because + klausa, bukan + kata benda.",ex:["I stay home because I am sick. | Saya di rumah karena saya sakit."]},
+{t:"4.12 Word Order",d:"Adjective: opini, ukuran, usia, warna, asal, bahan. Adverbial akhir: Manner -> Place -> Time.",trap:"'a red big car' salah urutan.",ex:["She bought a beautiful big red bag. | Dia membeli tas merah besar yang indah."]},
+{t:"4.13 Basic Sentence Patterns",d:"S+V, S+V+O, S+V+Adjective, S+V+Adverbial.",trap:"Jangan hilangkan verb.",ex:["Birds fly. | Burung terbang."]}
+],quiz:{q:"Negatif dari 'She likes tea' adalah...",opts:["She don't like tea","She doesn't like tea","She not like tea","She doesn't likes tea"],ans:1,exp:"doesn't + V1."}},
+{id:5,level:"A2 Elementary",title:"Basic English Tenses",goal:"Memahami kerangka waktu Present, Past, Future.",icon:"⏰",subs:[
+{t:"5.1 Introduction to Tenses",d:"Waktu: Present, Past, Future. Aspek: Simple, Continuous, Perfect. Kombinasi keduanya menentukan bentuk verb.",trap:"Jangan campur waktu tanpa alasan.",ex:["I study now. | Saya belajar sekarang."]},
+{t:"5.2 Verb 1, Verb 2, Verb 3",d:"V1 base form, V2 past simple, V3 past participle untuk perfect & passive.",trap:"V3 bukan untuk Simple Past.",ex:["I have seen it. | Saya sudah melihatnya."]},
+{t:"5.3 Regular and Irregular Verbs",d:"Regular: +ed/d/ied. Irregular: come-came-come, buy-bought-bought, take-took-taken, see-saw-seen, drink-drank-drunk, read-read-read.",trap:"'goed/buyed' salah.",ex:["She bought a book yesterday. | Dia membeli buku kemarin."]},
+{t:"5.4 Simple Present",d:"Kebiasaan, fakta, jadwal. Rumus: S + V1 (s/es untuk he/she/it).",trap:"Lupa -s untuk he/she/it.",ex:["The sun rises in the east. | Matahari terbit di timur."]},
+{t:"5.5 Present Continuous",d:"Sedang berlangsung: S + am/is/are + V-ing. Tidak untuk stative verb.",trap:"'I am knowing' salah.",ex:["I am studying now. | Saya sedang belajar sekarang."]},
+{t:"5.6 Simple Past",d:"Selesai di masa lampau jelas: S+V2/was/were. Negatif: didn't+V1. Tanya: Did+S+V1.",trap:"V2 setelah did salah.",ex:["I went to school yesterday. | Saya pergi ke sekolah kemarin."]},
+{t:"5.7 Past Continuous",d:"Sedang berlangsung di masa lampau: S + was/were + V-ing. Sering dipotong Simple Past.",trap:"Was untuk I/he/she/it, were untuk you/we/they.",ex:["I was sleeping when you called. | Saya sedang tidur saat kamu menelepon."]},
+{t:"5.8 Simple Future (Will)",d:"Keputusan spontan, janji, tawaran, prediksi: S + will/won't + V1.",trap:"Will + V1, bukan V2.",ex:["I will help you. | Saya akan membantumu."]},
+{t:"5.9 Be Going To",d:"Rencana sudah diputuskan / prediksi ada bukti: S + am/is/are + going to + V1.",trap:"Beda dengan will: going to lebih terencana.",ex:["I'm going to study tonight. | Saya akan belajar malam ini."]},
+{t:"5.10 Present Continuous for Future",d:"Rencana pasti dengan pihak lain: I'm meeting Rina tomorrow.",trap:"Harus ada kepastian waktu.",ex:["We are flying to Bali next week. | Kami akan terbang ke Bali minggu depan."]},
+{t:"5.11 Time Expressions",d:"Present: every day, usually. Continuous: now, right now. Past: yesterday, last week. Future: tomorrow, next week.",trap:"'last week' pakai Simple Past, bukan Present.",ex:["I usually wake up early. | Saya biasanya bangun pagi."]},
+{t:"5.12 Comparison of Basic Tenses",d:"Bandingkan: I study (rutin), I'm studying (sekarang), I studied (lampau), I was studying (sedang lampau), I will study (nanti).",trap:"Pilih tense sesuai waktu, bukan kebiasaan.",ex:["I study, I am studying, I will study. | Saya belajar, sedang belajar, akan belajar."]}
+],quiz:{q:"'She ___ now' yang benar...",opts:["is study","is studying","studies","study"],ans:1,exp:"Present Continuous: is + V-ing."}},
+{id:6,level:"A2 Elementary",title:"Basic Communication",goal:"Percakapan sehari-hari yang wajar dan sopan.",icon:"🎙️",subs:[
+{t:"6.1 Introducing Yourself and Others",d:"Formal vs santai. Perkenalkan orang lain: 'This is my friend, Rina.'",trap:"Jangan beri detail berlebih saat kenalan.",ex:["Let me introduce my friend, Budi. | Izinkan saya memperkenalkan teman saya, Budi."]},
+{t:"6.2 Asking and Giving Personal Information",d:"Tanya asal, domisili, pekerjaan, kontak secara sopan: 'May I ask where you're from?'",trap:"Jangan langsung tanya gaji/umur.",ex:["Where are you from? | Kamu dari mana?"]},
+{t:"6.3 Talking About Family",d:"Bahas saudara, pernikahan, kemiripan. 'Two older brothers' bukan 'two more brothers'.",trap:"Older vs elder beda konteks.",ex:["I have two older brothers. | Saya punya dua kakak laki-laki."]},
+{t:"6.4 Talking About Daily Routines",d:"Pakai Simple Present + adverb of frequency: always, usually, sometimes.",trap:"Lupa -s/es.",ex:["I usually go to school at 7. | Saya biasanya ke sekolah jam 7."]},
+{t:"6.5 Talking About Hobbies",d:"like/love/enjoy + V-ing. be interested in + noun/V-ing.",trap:"'interested to' salah.",ex:["I'm interested in painting. | Saya tertarik pada melukis."]},
+{t:"6.6 Asking for Directions",d:"'Excuse me, how do I get to...?' Pakai preposisi dan patokan.",trap:"Arah jangan berbelit.",ex:["Go straight, then turn left. | Jalan lurus, lalu belok kiri."]},
+{t:"6.7 Asking for Help",d:"Could you...? Would you mind...? Do you mind...?",trap:"Jangan perintah kasar ke orang baru.",ex:["Could you help me, please? | Bisakah kamu membantu saya?"]},
+{t:"6.8 Asking for Permission",d:"Can/Could/May. May paling formal.",trap:"May terlalu kaku di situasi santai.",ex:["May I use your pen? | Bolehkah saya memakai penamu?"]},
+{t:"6.9 Making Requests",d:"Could you...? Would you mind + V-ing...? Jawaban 'Yes' untuk Would you mind = keberatan, hati-hati.",trap:"'Would you mind opening?' dijawab 'Not at all' jika setuju.",ex:["Would you mind closing the door? | Maukah kamu menutup pintu?"]},
+{t:"6.10 Expressing Likes and Dislikes",d:"I love, I like, I don't mind, I'm not a big fan of, I can't stand.",trap:"'I hate' terlalu keras untuk hal ringan.",ex:["I'm not a big fan of spicy food. | Saya tidak terlalu suka makanan pedas."]},
+{t:"6.11 Expressing Feelings",d:"-ed untuk perasaan yang dialami, -ing untuk pemicu. I am bored (saya bosan) vs boring (membosankan).",trap:"'I am boring' artinya kamu membosankan.",ex:["I am excited about the trip. | Saya bersemangat tentang perjalanan itu."]},
+{t:"6.12 Making Invitations",d:"Would you like to...? Terima/tolak dengan halus + alasan sopan.",trap:"Menolak tanpa apresiasi terasa kasar.",ex:["Would you like to join us? | Maukah kamu bergabung dengan kami?"]},
+{t:"6.13 Shopping Conversations",d:"How much is/are...? Can I try it on? Is there a discount?",trap:"How much is (singular) vs are (plural).",ex:["How much is this shirt? | Berapa harga kemeja ini?"]},
+{t:"6.14 Ordering Food and Drinks",d:"I'd like... Could I have...? Hindari 'I want' terus-menerus.",trap:"'I want' terasa memerintah.",ex:["I'd like a cup of tea, please. | Saya mau secangkir teh."]},
+{t:"6.15 Basic Telephone Conversations",d:"Hello, this is Budi speaking. May I speak to...? I'll call back later.",trap:"'I am Budi' saat angkat telepon kurang natural, pakai 'This is Budi speaking'.",ex:["Hello, this is Rina speaking. | Halo, ini Rina."]}
+],quiz:{q:"Untuk perasaan: 'I am ___' (saya bosan) yang benar...",opts:["boring","bored","bore","boringed"],ans:1,exp:"-ed untuk perasaan."}},
+{id:7,level:"B1 Intermediate",title:"Intermediate Grammar",goal:"Tenses menengah, modal, perbandingan, gerund.",icon:"⚙️",subs:[
+{t:"7.1 Present Perfect",d:"Pengalaman tanpa waktu spesifik, baru saja, berlanjut ke kini: S + have/has + V3. Penanda: just, already, yet, ever, never, since, for.",trap:"Jangan sebut waktu lampau pasti (yesterday) dengan Present Perfect.",ex:["I have visited Bali. | Saya pernah mengunjungi Bali."]},
+{t:"7.2 Present Perfect Continuous",d:"Durasi hingga kini: S + have/has + been + V-ing.",trap:"Tidak untuk stative verb.",ex:["I have been studying for two hours. | Saya sudah belajar selama dua jam."]},
+{t:"7.3 Past Perfect",d:"Kejadian sebelum kejadian lampau lain: S + had + V3.",trap:"Jangan pakai untuk kejadian tunggal tanpa acuan.",ex:["She had left before I arrived. | Dia sudah pergi sebelum saya tiba."]},
+{t:"7.4 Past Perfect Continuous",d:"Durasi hingga titik lampau: S + had + been + V-ing.",trap:"Butuh acuan waktu lampau.",ex:["They had been waiting for an hour. | Mereka sudah menunggu selama satu jam."]},
+{t:"7.5 Future Continuous",d:"Akan sedang berlangsung: S + will + be + V-ing.",trap:"Bukan untuk kejadian selesai.",ex:["I will be studying at 8 PM. | Saya akan sedang belajar jam 8 malam."]},
+{t:"7.6 Future Perfect",d:"Akan sudah selesai sebelum waktu tertentu: S + will + have + V3. Penanda: by...",trap:"Pakai 'by' untuk batas waktu.",ex:["I will have finished by Friday. | Saya akan sudah selesai sebelum Jumat."]},
+{t:"7.7 Future Perfect Continuous",d:"Durasi hingga titik masa depan: S + will + have + been + V-ing.",trap:"Jarang dipakai, tapi penting untuk durasi.",ex:["By next year, I will have been working here for 5 years. | Tahun depan, saya akan sudah bekerja di sini selama 5 tahun."]},
+{t:"7.8 Modal Verbs",d:"Can, Could, May, Might, Must. Mustn't = larangan, Don't have to = tidak perlu.",trap:"Jangan samakan mustn't dan don't have to.",ex:["You must wear a helmet. | Kamu harus memakai helm."]},
+{t:"7.9 Should, Would, Shall, Ought To",d:"Should/ought to = saran. Would = sopan/pengandaian. Shall = tawaran/ajakan.",trap:"Shall hanya untuk I/we di formal.",ex:["You should study more. | Kamu sebaiknya belajar lebih banyak."]},
+{t:"7.10 Comparative and Superlative",d:"-er/-est vs more/the most. Irregular: good/better/best, bad/worse/worst, far/farther, little/less/least, much/more/most.",trap:"'more better' salah.",ex:["She is taller than me. | Dia lebih tinggi dari saya."]},
+{t:"7.11 Gerunds",d:"V-ing sebagai noun: subjek, objek verb, objek preposisi. Setelah preposisi pakai V-ing.",trap:"'to + V1' setelah preposisi salah.",ex:["I enjoy reading. | Saya suka membaca."]},
+{t:"7.12 Infinitives",d:"to-infinitive untuk tujuan. Stop + V-ing (berhenti kebiasaan) vs stop + to V1 (berhenti untuk melakukan).",trap:"Beda makna stop.",ex:["I stopped smoking. | Saya berhenti merokok."]},
+{t:"7.13 Prepositions of Time, Place, Movement",d:"At/on/in waktu & tempat. Gerakan: into, onto, out of, through, across, toward, along.",trap:"'in Monday' salah.",ex:["She walked into the room. | Dia berjalan masuk ke ruangan."]},
+{t:"7.14 Adverbs of Frequency",d:"always, usually, often, sometimes, rarely, never. Posisi: sebelum main verb, setelah to be.",trap:"Jangan sebelum to be: 'I always am' salah.",ex:["I always study at night. | Saya selalu belajar malam hari."]},
+{t:"7.15 Relative Pronouns",d:"Who (orang), whom (objek), whose (milik), which (benda), that (umum).",trap:"Whose bukan who's.",ex:["The girl who won is my friend. | Gadis yang menang itu temanku."]},
+{t:"7.16 Question Tags",d:"Positif-negatif / negatif-positif. Aren't I? Shall we? Intonasi naik = bertanya, turun = konfirmasi.",trap:"Tag harus cocok dengan tense.",ex:["You like tea, don't you? | Kamu suka teh, kan?"]}
+],quiz:{q:"'I have ___ Bali' (pernah)",opts:["visit","visited","visiting","visits"],ans:1,exp:"have + V3."}},
+{id:8,level:"B1 Intermediate",title:"Intermediate Sentence Structures",goal:"Kalimat majemuk, conditional, passive, reported speech.",icon:"🔗",subs:[
+{t:"8.1 Compound Sentences",d:"Dua independent clause + FANBOYS: For, And, Nor, But, Or, Yet, So + koma.",trap:"Jangan lupa koma sebelum FANBOYS.",ex:["I studied hard, so I passed. | Saya belajar keras, jadi saya lulus."]},
+{t:"8.2 Complex Sentences",d:"Independent + Dependent dengan because, although, since, if, when, while, unless.",trap:"Dependent clause tidak bisa berdiri sendiri.",ex:["Although it rained, we went out. | Meskipun hujan, kami pergi."]},
+{t:"8.3 Phrases and Clauses",d:"Phrase: tanpa subjek+predikat berhingga. Clause: ada subjek+predikat.",trap:"Jangan samakan phrase dan clause.",ex:["In the morning (phrase) vs When I wake up (clause). | Di pagi hari vs Saat saya bangun."]},
+{t:"8.4 Independent and Dependent Clauses",d:"Independent bisa berdiri sendiri. Dependent butuh induk.",trap:"Sentence fragment = dependent berdiri sendiri.",ex:["Because I was tired. (salah, fragment) | Karena saya lelah."]},
+{t:"8.5 Conditional Type 0",d:"Fakta umum: If/When + Simple Present, Simple Present.",trap:"Jangan pakai will di Type 0.",ex:["If you heat water, it boils. | Jika kamu memanaskan air, air mendidih."]},
+{t:"8.6 Conditional Type 1",d:"Kemungkinan nyata masa depan: If + Simple Present, will/can/may + V1.",trap:"Jangan pakai will di klausa if.",ex:["If it rains, we will stay home. | Jika hujan, kita akan di rumah."]},
+{t:"8.7 Conditional Type 2",d:"Khayalan saat ini: If + Simple Past, would/could/might + V1. Pakai 'were' untuk semua subjek.",trap:"'If I was rich' kurang formal, pakai 'were'.",ex:["If I were rich, I would travel. | Jika saya kaya, saya akan traveling."]},
+{t:"8.8 Conditional Type 3",d:"Penyesalan masa lalu: If + Past Perfect, would/could/might + have + V3.",trap:"Jangan pakai would di if-clause.",ex:["If I had studied, I would have passed. | Jika saya belajar, saya akan lulus."]},
+{t:"8.9 Passive Voice (Basic)",d:"Fokus pada penerima: to be + V3 (+ by + pelaku).",trap:"Hanya transitive verb bisa pasif.",ex:["The book was written by her. | Buku itu ditulis olehnya."]},
+{t:"8.10 Active and Passive Voice",d:"Active: She wrote a book. Passive: A book was written by her.",trap:"Tense harus tetap sama saat ubah.",ex:["They build houses. -> Houses are built. | Mereka membangun rumah. -> Rumah dibangun."]},
+{t:"8.11 Direct and Indirect Speech",d:"Direct: She said, 'I am happy.' Indirect: She said she was happy.",trap:"Perhatikan backshift.",ex:["He said, 'I will come.' | Dia berkata, 'Saya akan datang.'"]},
+{t:"8.12 Reported Speech",d:"Backshift tense, sesuaikan waktu/tempat, say vs tell (tell + objek).",trap:"'say me' salah, pakai 'tell me'.",ex:["She told me she was busy. | Dia bilang padaku dia sibuk."]},
+{t:"8.13 Relative Clauses",d:"Defining (tanpa koma, esensial) vs Non-defining (pakai koma, ekstra, tanpa that).",trap:"Jangan pakai that di non-defining.",ex:["My sister, who lives in Jakarta, is a doctor. | Kakak saya, yang tinggal di Jakarta, adalah dokter."]},
+{t:"8.14 Adverbial Clauses",d:"Klausa keterangan waktu, sebab, kontras, syarat, tujuan.",trap:"Pilih konjungsi yang tepat.",ex:["We left early because we were tired. | Kami pulang awal karena lelah."]}
+],quiz:{q:"Type 1: If it rains, ...",opts:["we stay home","we will stay home","we stayed home","we would stay home"],ans:1,exp:"If + Present, will + V1."}},
+{id:9,level:"B1-B2",title:"Intermediate Vocabulary & Communication",goal:"Kosakata idiomatis, kolokasi, argumen runtut.",icon:"💡",subs:[
+{t:"9.1 Synonyms and Antonyms",d:"Sinonim = makna sama, antonim = lawan. Perhatikan nuansa dan register.",trap:"Sinonim tidak selalu bisa ditukar.",ex:["Happy - glad, sad - unhappy. | Bahagia - senang, sedih - tidak bahagia."]},
+{t:"9.2 Homonyms and Homophones",d:"Homophones: bunyi sama, ejaan beda: sea/see, write/right, their/there/they're. Homonyms: ejaan/bunyi sama, makna beda: bank, bat, match.",trap:"Their/there/they're sering tertukar.",ex:["Their house is big. | Rumah mereka besar."]},
+{t:"9.3 Word Families",d:"Satu akar beda kelas kata: decide/decision/decisive, create/creation/creative, succeed/success/successful.",trap:"Jangan salah kelas kata.",ex:["Her decision was wise. | Keputusannya bijak."]},
+{t:"9.4 Prefixes and Suffixes",d:"Prefix: un-, dis-, mis-, re-, pre-, over-. Suffix: -tion, -ness, -ment, -ful, -less, -able, -ous, -ly.",trap:"Prefix mengubah makna, suffix mengubah kelas kata.",ex:["Unhappy = tidak bahagia. | Unhappy = tidak bahagia."]},
+{t:"9.5 Collocations",d:"Pasangan alami: make a decision, do homework, take a break, heavy rain, strong coffee.",trap:"Jangan terjemahkan kaku: 'make homework' salah.",ex:["Make a decision quickly. | Buat keputusan dengan cepat."]},
+{t:"9.6 Phrasal Verbs (Basic)",d:"Verb + particle: look up, look forward to, give up, figure out, put off, set up. Separable vs inseparable.",trap:"Look forward to + V-ing.",ex:["Don't give up! | Jangan menyerah!"]},
+{t:"9.7 Idioms (Basic)",d:"Piece of cake (mudah), once in a blue moon (jarang), hit the books (belajar keras), on the same page (sepemikiran), break a leg (semoga sukses).",trap:"Jangan artikan harfiah.",ex:["The exam was a piece of cake. | Ujiannya mudah banget."]},
+{t:"9.8 Expressing Opinions",d:"In my opinion, I think, I believe, From my perspective... + alasan + contoh.",trap:"Opini tanpa alasan lemah.",ex:["In my opinion, reading is important. | Menurut saya, membaca itu penting."]},
+{t:"9.9 Agreeing and Disagreeing",d:"Setuju: I agree, Absolutely. Setuju sebagian: I see your point, but... Tidak setuju santun: I'm afraid I disagree.",trap:"Jangan membantah terlalu keras.",ex:["I see your point, but I think... | Saya paham maksudmu, tapi saya pikir..."]},
+{t:"9.10 Giving Advice and Suggestions",d:"Should, ought to, why don't we/you, how about + V-ing, it might be a good idea to...",trap:"How about + V-ing, bukan V1.",ex:["How about studying together? | Bagaimana kalau belajar bersama?"]},
+{t:"9.11 Describing People and Places",d:"Orang: outgoing, reliable, patient, ambitious, soft-spoken. Tempat: bustling, peaceful, spacious, crowded, historic.",trap:"Pilih adjective yang tepat konteks.",ex:["Bekasi is a bustling city. | Bekasi adalah kota yang ramai."]},
+{t:"9.12 Telling Stories",d:"Alur: at first, suddenly, after that, in the end. Campur tenses naratif.",trap:"Jangan loncat alur.",ex:["At first, I was nervous. Suddenly... | Awalnya saya gugup. Tiba-tiba..."]},
+{t:"9.13 Expressing Possibility and Certainty",d:"Certain, good chance, likely, unlikely, maybe, possibly.",trap:"Bedakan kemungkinan dan kepastian.",ex:["It will probably rain. | Kemungkinan besar akan hujan."]},
+{t:"9.14 Discussing Current Issues",d:"Bahas manfaat, tantangan, dampak, pro-kontra secara seimbang.",trap:"Jangan satu sisi saja.",ex:["Social media has both benefits and risks. | Media sosial punya manfaat dan risiko."]}
+],quiz:{q:"'Don't ___ up!' artinya jangan menyerah",opts:["give","take","put","look"],ans:0,exp:"give up = menyerah."}},
+{id:10,level:"B2 Upper Intermediate",title:"Advanced Tenses and Grammar",goal:"Presisi tinggi, variasi gaya, penekanan retoris.",icon:"🎯",subs:[
+{t:"10.1 Tense Review and Comparison",d:"Pilih tense sesuai relasi waktu dan sudut pandang. Jangan pindah tense tanpa logika.",trap:"Konsisten dalam satu paragraf.",ex:["I had finished before she came. | Saya sudah selesai sebelum dia datang."]},
+{t:"10.2 Future in the Past",d:"Rencana dari sudut pandang lampau: was going to, would, was about to.",trap:"Jangan pakai will untuk future in the past.",ex:["I was going to call you. | Saya tadinya mau meneleponmu."]},
+{t:"10.3 Mixed Conditionals",d:"Kombinasi waktu beda: Past -> Present, Present -> Past.",trap:"Sesuaikan kedua klausa.",ex:["If I had studied harder, I would be rich now. | Jika dulu saya belajar lebih keras, saya akan kaya sekarang."]},
+{t:"10.4 Advanced Passive Voice",d:"Pasif continuous/perfect/modals, dua objek, impersonal: It is believed that..., He is said to...",trap:"Perhatikan struktur reporting passive.",ex:["It is believed that he is rich. | Dipercaya bahwa dia kaya."]},
+{t:"10.5 Causative Verbs",d:"Have/Get + object + V3, Have + person + V1, Get + person + to V1, Make/Let + person + V1.",trap:"Make/Let aktif tanpa 'to'.",ex:["I had my hair cut. | Saya potong rambut (disuruh orang)."]},
+{t:"10.6 Advanced Reported Speech",d:"Reporting verbs: advise, warn, apologize, admit, deny, promise, urge + pola masing-masing.",trap:"Pola verb beda-beda.",ex:["She advised me to study. | Dia menyarankan saya belajar."]},
+{t:"10.7 Advanced Modal Verbs",d:"Deduksi kini: must (pasti ya), can't (pasti tidak).",trap:"Mustn't bukan untuk kesimpulan mustahil.",ex:["He must be tired. | Dia pasti lelah."]},
+{t:"10.8 Modal Perfect",d:"Should have, could have, would have untuk penyesalan/evaluasi masa lalu.",trap:"Should have + V3.",ex:["I should have studied more. | Seharusnya saya belajar lebih banyak."]},
+{t:"10.9 Participle Clauses",d:"V-ing (aktif/bersamaan) dan V3 (pasif) untuk keringkasan.",trap:"Dangling participle: subjek tidak jelas.",ex:["Walking home, I saw a cat. | Sambil jalan pulang, saya melihat kucing."]},
+{t:"10.10 Reduced Relative Clauses",d:"Ringkas relative clause aktif (V-ing) dan pasif (V3).",trap:"Jangan hilangkan makna.",ex:["The girl sitting there is my friend. | Gadis yang duduk di sana itu temanku."]},
+{t:"10.11 Inversion",d:"Setelah adverbial negatif di awal: Never, Rarely, Not only..., Hardly... when..., Only after... + auxiliary terbalik.",trap:"Lupa auxiliary setelah inversion.",ex:["Never have I seen this. | Belum pernah saya melihat ini."]},
+{t:"10.12 Ellipsis",d:"Hilangkan unsur yang sudah jelas agar ringkas dan alami.",trap:"Jangan hilangkan yang membuat ambigu.",ex:["She can sing, and I can too. | Dia bisa bernyanyi, dan saya juga bisa."]},
+{t:"10.13 Parallel Structure",d:"Kesejajaran bentuk: not only... but also, both... and, either... or, neither... nor.",trap:"Bentuk harus sejajar.",ex:["She likes reading and writing. | Dia suka membaca dan menulis."]},
+{t:"10.14 Advanced Determiners",d:"Few vs a few, little vs a little, each vs every, both, either, neither.",trap:"Few = hampir tidak ada, a few = sedikit ada.",ex:["I have a few friends. | Saya punya beberapa teman."]}
+],quiz:{q:"Penyesalan: 'I ___ have studied'",opts:["should","must","can","will"],ans:0,exp:"should have + V3."}},
+{id:11,level:"B2 Upper Intermediate",title:"Advanced Vocabulary and Expressions",goal:"Nuansa, register, majas, kosakata akademik & profesional.",icon:"📖",subs:[
+{t:"11.1 Advanced Phrasal Verbs",d:"carry out, come up with, bring about, follow through, point out, rule out.",trap:"Jangan pakai verb umum kaku terus.",ex:["We need to carry out the plan. | Kita perlu melaksanakan rencana itu."]},
+{t:"11.2 Advanced Idioms",d:"bite the bullet, cut corners, on the fence, read between the lines, blow things out of proportion.",trap:"Jangan pakai idiom santai di tulisan resmi.",ex:["Don't cut corners. | Jangan mengambil jalan pintas."]},
+{t:"11.3 Proverbs",d:"Actions speak louder than words, A stitch in time saves nine, Don't judge a book by its cover, Practice makes perfect.",trap:"Proverb untuk nasihat, bukan fakta.",ex:["Practice makes perfect. | Latihan membuat sempurna."]},
+{t:"11.4 Slang and Informal Expressions",d:"hang out, my bad, give it a shot, hit me up, no brainer.",trap:"Jangan pakai slang di formal.",ex:["Let's hang out tomorrow. | Ayo nongkrong besok."]},
+{t:"11.5 Formal and Informal Vocabulary",d:"ask for/request, find out/discover, put off/postpone, help/assist, buy/purchase, start/commence, get/obtain.",trap:"Sesuaikan dengan audiens.",ex:["I would like to request a meeting. | Saya ingin meminta rapat."]},
+{t:"11.6 Academic Vocabulary",d:"analyze, evaluate, hypothesis, variable, correlation, significant, facilitate, constraint, implication, substantiate, synthesize.",trap:"Academic butuh definisi jelas.",ex:["We need to analyze the data. | Kita perlu menganalisis data."]},
+{t:"11.7 Business Vocabulary",d:"stakeholder, revenue, overhead, deliverable, bottleneck, ROI, alignment, scale up.",trap:"Revenue vs profit beda.",ex:["Our revenue increased. | Pendapatan kami meningkat."]},
+{t:"11.8 Word Formation",d:"Derivation, compounding, conversion, clipping, blending.",trap:"Perhatikan kelas kata hasil pembentukan.",ex:["Sun + flower = sunflower. | Matahari + bunga = bunga matahari."]},
+{t:"11.9 Connotation and Denotation",d:"Denotation = makna kamus. Connotation = nuansa emosi: thrifty (positif) vs stingy (negatif), curious vs nosy.",trap:"Pilih konotasi yang sesuai.",ex:["She is thrifty. | Dia hemat (positif)."]},
+{t:"11.10 Figurative Language",d:"Simile, metaphor, personification, hyperbole, idiom untuk efek makna.",trap:"Jangan campur majas tanpa tujuan.",ex:["Her smile is sunshine. | Senyumnya adalah sinar matahari."]},
+{t:"11.11 Metaphors and Similes",d:"Simile: like/as...as (eksplisit). Metaphor: X is Y (implisit).",trap:"Jangan tertukar.",ex:["He is as brave as a lion. | Dia seberani singa."]},
+{t:"11.12 Commonly Confused Words",d:"affect vs effect, accept vs except, principal vs principle, complement vs compliment, lose vs loose.",trap:"Hafal pasangan ini.",ex:["Smoking affects health. | Merokok memengaruhi kesehatan."]},
+{t:"11.13 Nuance in Vocabulary",d:"ask/request/demand/plead, look/glance/stare/gaze, walk/stroll/stride/limp - beda intensitas.",trap:"Intensitas menentukan kesan.",ex:["She glanced at me. | Dia melirik saya sekilas."]},
+{t:"11.14 Register and Context",d:"Sesuaikan formalitas dengan audiens, tujuan, medium, relasi.",trap:"Formal ke teman terasa kaku.",ex:["Hi bro, what's up? vs Dear Sir, | Hai bro vs Yang terhormat Bapak..."]}
+],quiz:{q:"'Affect' vs 'Effect': Affect adalah...",opts:["kata kerja","kata benda","kata sifat","kata ganti"],ans:0,exp:"Affect = verb, effect = noun."}},
+{id:12,level:"B2 Upper Intermediate",title:"English Skills Development",goal:"Reading, listening, speaking, writing + pronunciation lanjut.",icon:"🎧",subs:[
+{t:"12.1 Reading Comprehension",d:"Ide pokok, detail, relasi logis, inference (penyimpulan tersirat).",trap:"Jangan jawab dari asumsi, dari teks.",ex:["The main idea is... | Ide pokoknya adalah..."]},
+{t:"12.2 Skimming and Scanning",d:"Skimming = gambaran besar cepat. Scanning = cari info spesifik.",trap:"Jangan baca detail saat butuh info cepat.",ex:["Scan for the date. | Pindai untuk mencari tanggal."]},
+{t:"12.3 Critical Reading",d:"Nilai klaim, bukti, asumsi, bias, sudut pandang hilang.",trap:"Jangan telan mentah-mentah.",ex:["What evidence supports this? | Bukti apa yang mendukung ini?"]},
+{t:"12.4 Listening for Details",d:"Tangkap angka, waktu, nama, pengecualian, koreksi.",trap:"Koreksi sering menjebak.",ex:["Did she say 15 or 50? | Apakah dia bilang 15 atau 50?"]},
+{t:"12.5 Understanding Different Accents",d:"American, British, Australian. Rhoticity: American bunyikan R akhir, British tidak.",trap:"Jangan panik beda aksen.",ex:["Water in US /ˈwɔːtər/, UK /ˈwɔːtə/. | Air."]},
+{t:"12.6 Understanding Natural Speech",d:"Weak forms, tempo, kata isi vs fungsi, shadowing (ikuti penutur).",trap:"Native speaker tidak bicara kata per kata.",ex:["I wanna go. = I want to go. | Saya ingin pergi."]},
+{t:"12.7 Connected Speech",d:"Linking, assimilation, elision, intrusion.",trap:"Bukan menelan kata acak, ada pola.",ex:["What do you want? -> Whaddaya want? | Apa yang kamu mau?"]},
+{t:"12.8 Advanced Pronunciation",d:"Vokal & konsonan: /æ/, /ɪ/ vs /iː/, /θ/, /ð/, /ʃ/, /ʒ/. Kejelasan akhir kata.",trap:"/θ/ vs /s/ beda.",ex:["Think /θɪŋk/ vs sink /sɪŋk/. | Berpikir vs tenggelam."]},
+{t:"12.9 Word Stress and Sentence Stress",d:"Tekanan suku kata: PRE-sent (noun) vs pre-SENT (verb). Tekanan kalimat untuk fokus.",trap:"Stress salah bisa ubah arti.",ex:["I bought a PRESENT. | Saya membeli HADIAH."]},
+{t:"12.10 Intonation and Rhythm",d:"Falling (pernyataan), Rising (tanya yes/no). Bahasa Inggris stress-timed.",trap:"Intonasi datar terasa bosan.",ex:["You like it? (naik) | Kamu suka?"]},
+{t:"12.11 Presentation Skills",d:"Hook, peta bahasan, isi bertransisi, ringkasan & Q&A.",trap:"Jangan baca slide.",ex:["Today, I'll talk about... | Hari ini saya akan membahas..."]},
+{t:"12.12 Public Speaking",d:"Proyeksi suara, jeda, keterhubungan audiens, jangan terburu-buru.",trap:"Jeda itu kuat.",ex:["Let me pause for a moment. | Izinkan saya berhenti sejenak."]},
+{t:"12.13 Debate and Discussion",d:"Klaim, alasan, bukti, rebuttal santun dan tajam.",trap:"Serang argumen, bukan orang.",ex:["I understand, however... | Saya paham, namun..."]},
+{t:"12.14 Interview Skills",d:"Jawab terstruktur STAR: Situation, Task, Action, Result.",trap:"Jangan jawaban terlalu panjang tanpa struktur.",ex:["In my last job, I... | Di pekerjaan terakhir saya..."]}
+],quiz:{q:"PRE-sent (noun) vs pre-SENT (verb) menunjukkan...",opts:["word stress","grammar","spelling","vocab"],ans:0,exp:"Word stress mengubah fungsi."}},
+{id:13,level:"C1 Advanced",title:"Advanced Reading and Writing",goal:"Esai, dokumen profesional, analisis kritis yang koheren.",icon:"✍️",subs:[
+{t:"13.1 Descriptive Writing",d:"Detail sensorik dan tata letak ruang yang hidup.",trap:"Jangan hanya 'bagus', tunjukkan.",ex:["The room smelled of coffee. | Ruangan itu berbau kopi."]},
+{t:"13.2 Narrative Writing",d:"Alur, tokoh, latar, konflik, klimaks, resolusi.",trap:"Konflik harus jelas.",ex:["Suddenly, everything changed. | Tiba-tiba, semuanya berubah."]},
+{t:"13.3 Recount Writing",d:"Cerita ulang peristiwa nyata kronologis.",trap:"Urutkan waktu.",ex:["First, we arrived. Then... | Pertama, kami tiba. Lalu..."]},
+{t:"13.4 Expository Writing",d:"Penjelasan informatif, proses, konsep, sebab-akibat netral.",trap:"Jangan masukkan opini.",ex:["Photosynthesis is... | Fotosintesis adalah..."]},
+{t:"13.5 Argumentative Writing",d:"Tesis jelas, bukti, counterargument, refutation.",trap:"Counterargument harus dibantah.",ex:["Some argue..., however... | Beberapa berpendapat..., namun..."]},
+{t:"13.6 Persuasive Writing",d:"Pengaruhi sikap/tindakan lewat logika, nilai, bahasa menggugah, call to action.",trap:"Jangan hanya emosi.",ex:["Join us today! | Bergabunglah hari ini!"]},
+{t:"13.7 Paragraph Development",d:"Topic sentence, supporting sentences, concluding sentence.",trap:"Satu paragraf satu gagasan.",ex:["The main reason is... | Alasan utamanya adalah..."]},
+{t:"13.8 Essay Writing",d:"Pendahuluan (hook, konteks, thesis), body, penutup.",trap:"Thesis harus jelas di pendahuluan.",ex:["This essay argues that... | Esai ini berpendapat bahwa..."]},
+{t:"13.9 Academic Writing",d:"Formal, objektif, berbasis bukti, hindari kontraksi & kolokial.",trap:"'don't' hindari, pakai 'do not'.",ex:["This study shows... | Studi ini menunjukkan..."]},
+{t:"13.10 Formal Letter Writing",d:"Format resmi, Yours sincerely vs Yours faithfully.",trap:"Sincerely jika tahu nama, faithfully jika tidak.",ex:["Dear Mr. Andi, Yours sincerely, | Yth Bapak Andi, Hormat saya,"]},
+{t:"13.11 Professional Email Writing",d:"Subjek jelas, isi ringkas, call to action eksplisit.",trap:"Subjek jangan kosong.",ex:["Subject: Meeting on Monday | Subjek: Rapat hari Senin"]},
+{t:"13.12 Report Writing",d:"Temuan faktual, analisis, rekomendasi terstruktur.",trap:"Bedakan fakta dan opini.",ex:["The report finds that... | Laporan menemukan bahwa..."]},
+{t:"13.13 Summary Writing",d:"Saring ide pokok singkat, akurat, objektif tanpa opini baru.",trap:"Jangan tambah opini.",ex:["In summary, the text explains... | Singkatnya, teks menjelaskan..."]},
+{t:"13.14 Paraphrasing",d:"Ungkap ulang dengan kata & struktur beda, setia makna.",trap:"Patchwriting (ganti 1-2 kata) bukan paraphrasing.",ex:["Original: ... Paraphrase: ... | Asli: ... Parafrase: ..."]},
+{t:"13.15 Research Paper Writing",d:"Abstract, Introduction, Literature Review, Methodology, Results, Discussion, Conclusion, References.",trap:"Ikuti sistematika.",ex:["This research aims to... | Penelitian ini bertujuan untuk..."]},
+{t:"13.16 Coherence and Cohesion",d:"Coherence = keterpaduan makna. Cohesion = piranti tautan antarkalimat.",trap:"Keduanya harus ada.",ex:["However, therefore, moreover... | Namun, oleh karena itu, apalagi..."]},
+{t:"13.17 Critical Analysis",d:"Uraikan dan nilai kekuatan, bukti, asumsi, kelemahan, implikasi.",trap:"Analisis bukan ringkasan.",ex:["The argument is strong because... | Argumen ini kuat karena..."]}
+],quiz:{q:"Satu paragraf sebaiknya punya...",opts:["1 gagasan pokok","5 gagasan","0 gagasan","10 gagasan"],ans:0,exp:"Satu paragraf, satu gagasan."}},
+{id:14,level:"C1-C2 Advanced",title:"Advanced Linguistics and Communication",goal:"Prinsip ilmiah bunyi, kata, sintaksis, makna, konteks sosial.",icon:"🧠",subs:[
+{t:"14.1 Phonetics",d:"Produksi fisik bunyi (articulatory), sifat akustik, persepsi auditori.",trap:"Fonetika = fisik bunyi.",ex:["/p/ is a voiceless bilabial stop. | /p/ adalah bunyi hambat bibir tak bersuara."]},
+{t:"14.2 Phonology",d:"Sistem fonem, allophones, suku kata, tekanan, pola bunyi.",trap:"Fonologi = sistem, bukan fisik.",ex:["English has 44 phonemes. | Bahasa Inggris punya 44 fonem."]},
+{t:"14.3 International Phonetic Alphabet (IPA)",d:"Transkripsi bunyi standar internasional untuk presisi pelafalan.",trap:"IPA bukan ejaan biasa.",ex:["Cat = /kæt/. | Kucing = /kæt/."]},
+{t:"14.4 Morphology",d:"Struktur internal kata, free vs bound morpheme, derivational vs inflectional.",trap:"Morfem terikat tidak bisa berdiri sendiri.",ex:["Unhappiness = un + happy + ness. | Ketidakbahagiaan."]},
+{t:"14.5 Syntax",d:"Aturan susun kata jadi frasa, klausa, kalimat gramatikal.",trap:"Sintaksis = struktur, bukan makna.",ex:["The cat chases the mouse. | Kucing mengejar tikus."]},
+{t:"14.6 Semantics",d:"Makna literal, synonymy, antonymy, polysemy, entailment, presupposition.",trap:"Semantik = makna kata/kalimat.",ex:["Bank can mean river bank or money bank. | Bank bisa berarti tepi sungai atau bank uang."]},
+{t:"14.7 Pragmatics",d:"Makna berdasarkan konteks, speech acts, implicature, kesopanan.",trap:"Jangan tafsir harfiah kaku.",ex:["Can you open the window? = permintaan, bukan tanya kemampuan. | Bisakah buka jendela? = minta tolong."]},
+{t:"14.8 Sociolinguistics",d:"Bahasa dan masyarakat, dialek, variasi sosial, register, alih kode.",trap:"Dialek bukan bahasa salah.",ex:["People speak differently in different regions. | Orang berbicara berbeda di daerah berbeda."]},
+{t:"14.9 Discourse Analysis",d:"Analisis wacana di atas kalimat tunggal, pergiliran bicara, pembingkaian.",trap:"Wacana = teks utuh.",ex:["In conversation, we take turns. | Dalam percakapan, kita bergantian bicara."]},
+{t:"14.10 Rhetorical Devices",d:"Antithesis, anaphora, rhetorical question, tricolon.",trap:"Retorika untuk persuasi.",ex:["Ask not what your country can do for you... | Jangan tanyakan apa yang negara bisa lakukan untukmu..."]},
+{t:"14.11 Figurative Language Analysis",d:"Tafsirkan fungsi majas terhadap makna dan sikap penulis.",trap:"Cari fungsi, bukan hanya nama majas.",ex:["The metaphor shows hope. | Metafora itu menunjukkan harapan."]},
+{t:"14.12 Language and Cultural Differences",d:"Konteks tinggi vs rendah, cara menolak, norma sosial, kesopanan lintas budaya.",trap:"Sopan di satu budaya bisa kasar di budaya lain.",ex:["In some cultures, direct 'no' is rude. | Di beberapa budaya, 'tidak' langsung terasa kasar."]},
+{t:"14.13 Advanced Argumentation",d:"Premis, korelasi vs kausalitas, antisipasi keberatan, kalibrasi kepastian.",trap:"Korelasi bukan kausalitas.",ex:["Correlation does not imply causation. | Korelasi bukan berarti sebab-akibat."]},
+{t:"14.14 Professional Communication",d:"Komunikasi kerja efektif, empatik, ringkas, terarah hasil.",trap:"Jangan bertele-tele di kerja.",ex:["Let's focus on the solution. | Mari fokus pada solusi."]}
+],quiz:{q:"'Can you open the window?' dalam pragmatik adalah...",opts:["tanya kemampuan","permintaan","perintah kasar","pertanyaan IPA"],ans:1,exp:"Speech act permintaan."}},
+{id:15,level:"C2 Mastery",title:"Mastery and Real-World English",goal:"Kefasihan, keluwesan, keakuratan di situasi nyata kompleks.",icon:"🏆",subs:[
+{t:"15.1 Fluent Conversation",d:"Jaga alur, transisi topik alami, klarifikasi/rephrasing mulus.",trap:"Jangan berhenti total saat lupa kata, paraphrase.",ex:["What I mean is... | Maksud saya adalah..."]},
+{t:"15.2 Native-Like Listening Comprehension",d:"Pahami ucapan cepat, nuansa nada, ironi, idiom, variasi aksen.",trap:"Ironi jangan ditangkap harfiah.",ex:["Oh great, another meeting! (ironis) | Oh hebat, rapat lagi!"]},
+{t:"15.3 Advanced Speaking Fluency",d:"Uraikan gagasan abstrak dengan variasi struktur dan kosakata presisi.",trap:"Jangan pakai struktur itu-itu saja.",ex:["From a broader perspective... | Dari sudut pandang yang lebih luas..."]},
+{t:"15.4 Advanced Pronunciation",d:"Kejelasan artikulasi, tekanan, intonasi fungsional konsisten.",trap:"Konsistensi lebih penting dari aksen.",ex:["Clarity over accent. | Kejelasan lebih penting dari aksen."]},
+{t:"15.5 Academic Discussions",d:"Uji asumsi, kaitkan bukti/teori, respons argumen analitis.",trap:"Jangan hanya setuju.",ex:["The evidence suggests... | Bukti menunjukkan..."]},
+{t:"15.6 Professional Meetings",d:"Kelola agenda, rangkum keputusan, tetapkan action items.",trap:"Rapat tanpa keputusan = buang waktu.",ex:["Let's summarize the action items. | Mari ringkas tugas-tugasnya."]},
+{t:"15.7 Business Negotiations",d:"Seimbangkan kepentingan, solusi win-win, syarat timbal balik, konfirmasi kesepakatan.",trap:"Jangan menang sendiri.",ex:["We can offer... if you... | Kami bisa menawarkan... jika kamu..."]},
+{t:"15.8 Advanced Presentations",d:"Narasi kompleks, tangani Q&A tenang dan jujur.",trap:"Kalau tidak tahu, jujur.",ex:["That's a great question. I don't have the data yet. | Itu pertanyaan bagus. Saya belum punya datanya."]},
+{t:"15.9 Critical Thinking in English",d:"Evaluasi argumen, kenali logical fallacies, timbang trade-off.",trap:"Fallacy = kesalahan logika.",ex:["That's a strawman argument. | Itu argumen orang-orangan sawah (salah)."]},
+{t:"15.10 Spontaneous Speaking",d:"Susun respons spontan terstruktur tanpa naskah.",trap:"Pakai kerangka: Point - Reason - Example.",ex:["My point is... For example... | Poin saya adalah... Contohnya..."]},
+{t:"15.11 Understanding Humor and Sarcasm",d:"Kenali ironi, permainan kata, sarkasme lewat konteks dan nada.",trap:"Jangan tangkap sarkasme harfiah.",ex:["Yeah, because that went so well. (sarkasme) | Ya, karena itu berjalan sangat baik."]},
+{t:"15.12 Understanding Cultural Expressions",d:"Pahami ungkapan berakar budaya dan metafora kolektif.",trap:"Budaya membentuk bahasa.",ex:["Break the ice = mencairkan suasana. | Break the ice = mencairkan suasana."]},
+{t:"15.13 Literary Analysis",d:"Telaah tema, sudut pandang, karakterisasi, simbolisme, ironi, gaya bahasa.",trap:"Dukung dengan bukti teks.",ex:["The symbol represents hope. | Simbol itu melambangkan harapan."]},
+{t:"15.14 Advanced Debate",d:"Bangun sintesis, bongkar premis lawan, bingkai dampak utama.",trap:"Debat = adu gagasan, bukan adu suara.",ex:["Our core argument is... | Argumen inti kami adalah..."]},
+{t:"15.15 CEFR C1-C2 Mastery",d:"Kamu sudah di level Mastery: fasih, akurat, luwes, bisa berpikir kritis dalam Bahasa Inggris. Terus latih dengan membaca, menulis, diskusi, dan presentasi nyata. Selamat, kamu Zero to Mastery!",trap:"Jangan berhenti belajar. Mastery = latihan terus.",ex:["I can express myself fluently and precisely. | Saya bisa mengekspresikan diri dengan fasih dan tepat."]}
+],quiz:{q:"Mastery C2 artinya...",opts:["bisa fasih & akurat di situasi kompleks","baru hafal alfabet","bisa 10 kata","tidak bisa bicara"],ans:0,exp:"C2 = fasih, akurat, luwes."}}
+];
+
+let view='home', currentBab=0, page=0, PER=3;
+let done=JSON.parse(localStorage.getItem('ztm_done')||'[]');
+let scores=JSON.parse(localStorage.getItem('ztm_scores')||'{}');
+
+function speak(txt){ if(!('speechSynthesis' in window)){alert('Browser kamu tidak mendukung suara.');return;} window.speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(txt); u.lang='en-US'; u.rate=0.9; window.speechSynthesis.speak(u); }
+function save(){localStorage.setItem('ztm_done',JSON.stringify(done)); updateProgress();}
+function updateProgress(){ let p=Math.round(done.length/15*100); document.getElementById('bar').style.width=p+'%'; document.getElementById('pct').innerText=p+'%'; document.getElementById('doneTxt').innerText=done.length+' / 15 Bab Selesai'; }
+function resetProgress(){ if(confirm('Yakin reset semua progress?')){done=[];scores={};localStorage.clear();renderHome();updateProgress();} }
+function renderHome(){
+ view='home'; page=0;
+ let html=`<div class="svg">🌍</div><h1>Zero to Mastery: Kurikulum Bahasa Inggris 15 Bab</h1><p>Dari <b>A1 Beginner</b> sampai <b>C2 Mastery</b>. Lengkap, panjang, jelas, mudah dimengerti. Klik bab untuk belajar, ada tombol Dengarkan dan Kuis.</p>
+ <div class="levels"><button onclick="renderHome()">Semua Level</button><button onclick="filterLevel('A1')">A1</button><button onclick="filterLevel('B1')">B1-B2</button><button onclick="filterLevel('C1')">C1-C2</button></div>
+ <div class="grid">${DATA.map((b,i)=>`<div class="bab ${done.includes(b.id)?'done':''}" onclick="openBab(${i})"><div>${b.icon} • ${b.level}</div><b>Bab ${b.id}: ${b.title}</b><p>${b.goal}</p><span class="badge">${b.subs.length} Sub-Bab • ${done.includes(b.id)?'✅ Selesai':'Belum selesai'}</span></div>`).join('')}</div>`;
+ document.getElementById('app').innerHTML=html; updatePageInfo(1,1); updateProgress();
+}
+function filterLevel(k){ let filtered=DATA.filter(b=>b.level.includes(k)); let html=`<button class="btn-ghost" onclick="renderHome()">← Kembali</button><h2>Filter: ${k}</h2><div class="grid">${filtered.map(b=>`<div class="bab" onclick="openBab(${b.id-1})"><b>Bab ${b.id}: ${b.title}</b><p>${b.goal}</p></div>`).join('')}</div>`; document.getElementById('app').innerHTML=html; }
+function openBab(i){ currentBab=i; page=0; renderBab(); }
+function totalPages(){ return Math.ceil(DATA[currentBab].subs.length/PER); }
+function renderBab(){
+ view='bab'; let b=DATA[currentBab]; let total=totalPages(); let start=page*PER; let items=b.subs.slice(start,start+PER);
+ let html=`<div class="svg">${b.icon}</div><span class="badge">${b.level}</span><h1>Bab ${b.id}: ${b.title}</h1><p><b>Tujuan:</b> ${b.goal}</p><button class="btn-ghost" onclick="renderHome()">← Semua Bab</button> <button class="btn-primary" onclick="markDone(${b.id})">${done.includes(b.id)?'✅ Sudah Selesai':'Tandai Selesai ✓'}</button>
+ <hr>${items.map(s=>`<h3>${s.t}</h3><p>${s.d}</p><div class="warn">⚠️ <b>Jebakan Umum:</b> ${s.trap}</div>${s.ex.map(e=>{let parts=e.split(' | '); return `<div class="ex"><b>${parts[0]}</b><br><i>${parts[1]||''}</i> <button class="listen" onclick="speak('${parts[0].replace(/'/g,"")}')">🔊 Dengarkan</button></div>`}).join('')}`).join('')}
+ ${page===total-1?`<div class="quiz"><h3>🎯 Kuis Bab ${b.id}</h3><p>${b.quiz.q}</p>${b.quiz.opts.map((o,idx)=>`<button class="q-opt" onclick="checkQuiz(this,${idx},${b.quiz.ans},'${b.quiz.exp}')">${o}</button>`).join('')}<p id="quizRes"></p></div>`:''}
+ `;
+ document.getElementById('app').innerHTML=html; updatePageInfo(page+1,total); window.scrollTo({top:0,behavior:'smooth'});
+}
+function checkQuiz(el,idx,ans,exp){ let btns=document.querySelectorAll('.q-opt'); btns.forEach(b=>b.disabled=true); if(idx===ans){el.classList.add('correct'); document.getElementById('quizRes').innerHTML='✅ Benar! '+exp;} else {el.classList.add('wrong'); btns[ans].classList.add('correct'); document.getElementById('quizRes').innerHTML='❌ Belum tepat. '+exp;} }
+function markDone(id){ if(!done.includes(id)) done.push(id); save(); renderBab(); alert('Bab '+id+' ditandai selesai!'); }
+function updatePageInfo(cur,total){ document.getElementById('pageInfo').innerText=`Halaman ${cur} dari ${total}`; document.getElementById('prevBtn').disabled = (view==='home' || cur<=1); document.getElementById('nextBtn').disabled = (view==='home' || cur>=total); }
+function prevPage(){ if(view!=='bab')return; if(page>0){page--; renderBab();} }
+function nextPage(){ if(view!=='bab')return; if(page<totalPages()-1){page++; renderBab();} else { alert('Bab selesai! Klik Tandai Selesai, lalu pilih bab berikutnya.'); renderHome(); } }
+renderHome();
+</script>
+</body>
+</html>
